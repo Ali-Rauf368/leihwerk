@@ -1,0 +1,20 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root { color-scheme: light; --page: 246 246 243; --card: 255 255 255; --ink: 25 25 25; --soft: 96 96 92; --line: 222 222 216; --brand: 250 190 20; --good: 0 108 16; --bad: 184 38 40;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --grid: #e7e7e7; --axis: #c2c2c2; --surface: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --page: 11 11 11; --card: 25 25 25; --ink: 239 239 239; --soft: 160 160 156; --line: 52 52 50; --brand: 250 190 20; --good: 83 197 86; --bad: 245 130 130;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --grid: #303030; --axis: #474747; --surface: #191919; } }
+body { @apply bg-page text-ink antialiased; }
+h1, h2, h3 { text-wrap: balance; }
+:focus-visible { outline: 2px solid rgb(var(--ink)); outline-offset: 2px; }
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md border border-line bg-card px-4 py-2 text-sm font-semibold transition-colors hover:border-ink disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-main { @apply border-brand bg-brand text-[#191919] hover:border-ink; }
+  .field { @apply w-full rounded-md border border-line bg-card px-3 py-2 text-sm; }
+  .label { @apply mb-1 block text-sm font-medium; }
+  .card { @apply rounded-lg border border-line bg-card; }
+  .title { @apply font-display text-3xl font-bold tracking-tight sm:text-4xl; }
+  .num { @apply tabular-nums; }
+  .table { @apply w-full text-sm; } .table th { @apply whitespace-nowrap px-4 py-2 text-left font-medium text-soft; } .table td { @apply border-t border-line px-4 py-2.5; }
+}
+@media print { header, .no-print { display: none !important; } body { background: #fff; color: #000; } .card { border: 0; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
